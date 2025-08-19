@@ -1,0 +1,33 @@
+[package]
+name = "fast_enhancer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rayon = "1.10"
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+rand = { version = "0.8", features = ["small_rng"] }
+turbojpeg = { version = "1", optional = true }
+wide = "0.7"     # mandatory SIMD vectors
+eframe = { version = "0.27", optional = true, default-features = false, features=["wgpu"] }
+egui = { version = "0.27", optional = true }
+pollster = { version = "0.3", optional = true }
+axum = { version = "0.7", features=["json"] }
+tokio = { version = "1", features=["rt-multi-thread","macros"] }
+uuid = { version = "1", features=["v4","serde"] }
+dashmap = "5"
+base64 = "0.22"
+tower-http = { version = "0.5", features=["cors","fs","trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features=["fmt","env-filter"] }
+
+[features]
+default = ["serde"]
+serde = ["dep:serde", "dep:serde_json"]
+turbo = ["dep:turbojpeg"]
+gui = ["eframe","egui","pollster"]
+profile = []

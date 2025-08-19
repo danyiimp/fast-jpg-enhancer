@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<title>Fast Enhancer</title>
+	<style>
+		html,body{height:100%;}
+		body{font-family:sans-serif;margin:0;display:flex;align-items:flex-start;overflow-x:auto;overflow-y:auto;gap:32px;padding:20px; box-sizing:border-box;}
+		#controls{width:320px;flex-shrink:0}
+		label{display:flex;justify-content:space-between;font-size:12px;margin-top:4px}
+		input[type=range]{width:100%}
+		#viewer{display:flex;gap:24px;align-items:flex-start;flex-wrap:nowrap}
+		figure{margin:0}
+		.viewer-img{max-height:90vh;object-fit:contain;border:1px solid #ccc;background:#111}
+		figcaption{text-align:center;font-size:13px;margin-top:4px;color:#444}
+		fieldset{margin:12px 0 10px 0}
+		button{margin-top:8px}
+		#profiles button{margin:2px;font-size:11px}
+		#time{font-size:12px;margin-left:8px;color:#555}
+	</style>
+</head>
+<body>
+	<div id="controls">
+		<h2>Fast Enhancer</h2>
+		<input type="file" id="file" accept="image/jpeg,image/png"/>
+		<div id="profiles"></div>
+		<fieldset>
+			<legend>Adjust</legend>
+			<div id="sliders"></div>
+			<button id="apply">Apply</button><span id="time"></span>
+		</fieldset>
+	</div>
+		<div id="viewer">
+			<figure>
+				<img id="orig" class="viewer-img" alt="Original"/>
+				<figcaption>Original</figcaption>
+			</figure>
+			<figure>
+				<img id="preview" class="viewer-img" alt="Enhanced"/>
+				<figcaption>Enhanced</figcaption>
+			</figure>
+		</div>
+		<div id="overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);backdrop-filter:blur(2px);z-index:999;align-items:center;justify-content:center;flex-direction:column;color:#fff;font-size:14px;font-family:system-ui">
+			<div class="spinner" style="width:54px;height:54px;border:6px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.9s linear infinite"></div>
+			<div style="margin-top:12px">Processing…</div>
+		</div>
+			<style>@keyframes spin { to { transform: rotate(360deg);} }</style>
+	<script type="module" src="app.js"></script>
+</body>
+</html>
